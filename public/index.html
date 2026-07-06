@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini CRM - Lead Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="screen">
+    <div class="login-box">
+      <div class="logo-mark">◈</div>
+      <h1>MINI<span>CRM</span></h1>
+      <p class="subtitle">SECURE ADMIN ACCESS</p>
+      <div class="input-group">
+        <input type="text" id="usernameInput" placeholder="Username" autocomplete="off" />
+      </div>
+      <div class="input-group">
+        <input type="password" id="passwordInput" placeholder="Password" />
+      </div>
+      <button id="loginBtn"><span>Authenticate</span></button>
+      <p id="loginError" class="error-text"></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SCREEN -->
+  <div id="dashboardScreen" class="screen hidden">
+    <header>
+      <div class="header-left">
+        <div class="logo-mark small">◈</div>
+        <h1>MINI<span>CRM</span></h1>
+      </div>
+      <div class="header-right">
+        <div class="stat-pill"><span id="leadCount">0</span> LEADS</div>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <section class="add-lead-section">
+      <h2><span class="tag">01</span> Add New Lead</h2>
+      <div class="form-row">
+        <input type="text" id="nameInput" placeholder="Name" />
+        <input type="email" id="emailInput" placeholder="Email" />
+        <input type="text" id="phoneInput" placeholder="Phone" />
+        <select id="sourceInput">
+          <option value="Website">Website</option>
+          <option value="Referral">Referral</option>
+          <option value="Social Media">Social Media</option>
+          <option value="Advertisement">Advertisement</option>
+          <option value="Other">Other</option>
+        </select>
+        <button id="addLeadBtn"><span>+ Add</span></button>
+      </div>
+      <p id="addLeadError" class="error-text"></p>
+    </section>
+
+    <section class="leads-section">
+      <h2><span class="tag">02</span> Active Leads</h2>
+      <div class="table-wrap">
+        <table id="leadsTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Source</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
